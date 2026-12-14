@@ -28,6 +28,7 @@ namespace Guantu
         public string unitName = "青岚县人民政府";
 
         public int yearsInCurrentPosition = 0;
+        public int monthsInCurrentPosition = 0;
 
         public int performanceScore = 60;
 
