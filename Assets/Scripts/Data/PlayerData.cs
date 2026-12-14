@@ -4,6 +4,8 @@ namespace Guantu
     [Serializable]
     public class PlayerData
     {
+        public CareerData career = CareerSystem.CreateCareer();
+
         public string playerName = "新干部";
         public string birthBackground = "普通家庭";
         public int age = 22;
