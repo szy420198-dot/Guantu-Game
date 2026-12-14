@@ -4,6 +4,8 @@ namespace Guantu
     [Serializable]
     public class PlayerData
     {
+        public CityData city = new CityData();
+
         public CareerData career = CareerSystem.CreateCareer();
 
         public string playerName = "新干部";
