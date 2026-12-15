@@ -34,6 +34,7 @@ Data.npcDatabase.Initialize();
             FamilySystem.Initialize(Data);
             LifestyleSystem.Initialize(Data);
             HomeSystem.Initialize(Data);
+            CommunitySystem.Initialize(Data);
             if (Data.careerPolitics == null)
                 Data.careerPolitics = new CareerPoliticsData();
         }
@@ -58,6 +59,7 @@ Data.npcDatabase.Initialize();
             FamilySystem.Initialize(Data);
             LifestyleSystem.Initialize(Data);
             HomeSystem.Initialize(Data);
+            CommunitySystem.Initialize(Data);
             Save();
             OnDataChanged?.Invoke();
         }
@@ -102,6 +104,7 @@ Data.npcDatabase.Initialize();
                 AssetSystem.AdvanceMonth(Data);
                 FamilySystem.AdvanceMonth(Data);
                 HomeSystem.AdvanceMonth(Data);
+                CommunitySystem.AdvanceMonth(Data);
                 BusinessSystem.AdvanceMonth(Data);
     }
 
@@ -512,5 +515,48 @@ public void ChooseEventOption(int choice)
 public void Save() => SaveService.Save(Data);
         private void OnApplicationPause(bool pause) { if (pause && Data != null) Save(); }
         private void OnApplicationQuit() { if (Data != null) Save(); }
+
+        public bool SetCommunityTenant(string id, string name)
+        {
+            bool result = CommunitySystem.SetTenant(Data, id, name);
+            if (result) { Save(); OnDataChanged?.Invoke(); }
+            return result;
+        }
+
+        public bool RemoveCommunityTenant(string id)
+        {
+            bool result = CommunitySystem.RemoveTenant(Data, id);
+            if (result) { Save(); OnDataChanged?.Invoke(); }
+            return result;
+        }
+
+        public bool UpgradeCommunity(string id, int type)
+        {
+            bool result = CommunitySystem.Upgrade(Data, id, type);
+            if (result) { Save(); OnDataChanged?.Invoke(); }
+            return result;
+        }
+
+        public bool RepairCommunity(string id)
+        {
+            bool result = CommunitySystem.Repair(Data, id);
+            if (result) { Save(); OnDataChanged?.Invoke(); }
+            return result;
+        }
+
+        public bool AddCommunityNeighbor(string id,string name)
+        {
+            bool result = CommunitySystem.AddNeighbor(Data,id,name);
+            if(result){Save(); OnDataChanged?.Invoke();}
+            return result;
+        }
+
+        public bool VisitCommunityNeighbor(string id, int index)
+        {
+            bool result = CommunitySystem.VisitNeighbor(Data, id, index);
+            if (result) { Save(); OnDataChanged?.Invoke(); }
+            return result;
+        }
+
     }
 }
