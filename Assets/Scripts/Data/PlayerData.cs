@@ -6,6 +6,7 @@ namespace Guantu
     {
         public CityData city = new CityData();
         public PolicyData policyData = new PolicyData();
+        public EconomyData economyData = new EconomyData();
         public OrganizationData organization = new OrganizationData();
         public PersonnelData personnel = new PersonnelData();
         public FactionData factionData = new FactionData();

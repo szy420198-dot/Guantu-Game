@@ -83,6 +83,8 @@ namespace Guantu
             factionUI.Initialize(canvasGO.transform, panel.transform);
             var policyUI = canvasGO.AddComponent<PolicyManagementUI>();
             policyUI.Initialize(canvasGO.transform, panel.transform);
+            var economyUI = canvasGO.AddComponent<EconomyManagementUI>();
+            economyUI.Initialize(canvasGO.transform, panel.transform);
 
         }
 
