@@ -79,6 +79,9 @@ namespace Guantu
 
             var personnelUI = canvasGO.AddComponent<PersonnelManagementUI>();
             personnelUI.Initialize(canvasGO.transform, panel.transform);
+            var factionUI = canvasGO.AddComponent<FactionManagementUI>();
+            factionUI.Initialize(canvasGO.transform, panel.transform);
+
         }
 
         private Button CreateActionButton(

@@ -7,6 +7,8 @@ namespace Guantu
         public CityData city = new CityData();
         public OrganizationData organization = new OrganizationData();
         public PersonnelData personnel = new PersonnelData();
+        public FactionData factionData = new FactionData();
+        public PowerRelationData powerRelations = new PowerRelationData();
     public NPCDatabase npcDatabase = new NPCDatabase();
         public GameEventData activeEvent;
         public System.Collections.Generic.List<GameEventData> eventHistory = new System.Collections.Generic.List<GameEventData>();

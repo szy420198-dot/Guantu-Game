@@ -53,7 +53,7 @@ namespace Guantu
 
             if (politics.lastAssessmentYear >= year) return;
 
-            int support = CalculateNPCSupport(data);
+            int support = PowerNetworkSystem.CalculateSupport(data);
             int score = data.career.performanceScore
                 + (data.ability - 50) / 5
                 + (support - 50) / 10;
@@ -124,7 +124,7 @@ namespace Guantu
                 return false;
             }
 
-            if (CalculateNPCSupport(data) < 50)
+            if (PowerNetworkSystem.CalculateSupport(data) < 50)
             {
                 reason = "人物评价尚未达到考察要求";
                 return false;
@@ -222,7 +222,7 @@ namespace Guantu
                 return false;
             }
 
-            if (CalculateNPCSupport(data) < 45)
+            if (PowerNetworkSystem.CalculateSupport(data) < 45)
             {
                 reason = "人物评价尚未达到考察要求";
                 return false;

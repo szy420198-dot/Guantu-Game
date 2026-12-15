@@ -17,6 +17,8 @@ if (Data.npcDatabase == null)
     Data.npcDatabase = new NPCDatabase();
 Data.npcDatabase.Initialize();
             PersonnelSystem.Initialize(Data);
+            FactionSystem.Initialize(Data);
+            PowerNetworkSystem.Initialize(Data);
             if (Data.careerPolitics == null)
                 Data.careerPolitics = new CareerPoliticsData();
         }
@@ -24,6 +26,8 @@ Data.npcDatabase.Initialize();
         {
             Data = new PlayerData { playerName = string.IsNullOrWhiteSpace(playerName) ? "新干部" : playerName, birthBackground = background };
             PersonnelSystem.Initialize(Data);
+            FactionSystem.Initialize(Data);
+            PowerNetworkSystem.Initialize(Data);
             Save();
             OnDataChanged?.Invoke();
         }
@@ -143,6 +147,28 @@ public void ChooseEventOption(int choice)
         {
             bool ok = PersonnelSystem.AppointNPC(
                 Data, personId, "科员", department, "人事管理面板任命");
+            if (ok) { Save(); OnDataChanged?.Invoke(); }
+            return ok;
+        }
+
+
+        public bool CreateFaction(string name)
+        {
+            bool ok = FactionSystem.Create(Data, name, "PLAYER");
+            if (ok) { Save(); OnDataChanged?.Invoke(); }
+            return ok;
+        }
+
+        public bool JoinFaction(string factionId)
+        {
+            bool ok = FactionSystem.Join(Data, factionId, "PLAYER");
+            if (ok) { Save(); OnDataChanged?.Invoke(); }
+            return ok;
+        }
+
+        public bool LeaveFaction(string factionId)
+        {
+            bool ok = FactionSystem.Leave(Data, factionId, "PLAYER");
             if (ok) { Save(); OnDataChanged?.Invoke(); }
             return ok;
         }
