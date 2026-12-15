@@ -19,6 +19,7 @@ Data.npcDatabase.Initialize();
             PersonnelSystem.Initialize(Data);
             FactionSystem.Initialize(Data);
             PowerNetworkSystem.Initialize(Data);
+            PolicySystem.Initialize(Data);
             if (Data.careerPolitics == null)
                 Data.careerPolitics = new CareerPoliticsData();
         }
@@ -28,6 +29,7 @@ Data.npcDatabase.Initialize();
             PersonnelSystem.Initialize(Data);
             FactionSystem.Initialize(Data);
             PowerNetworkSystem.Initialize(Data);
+            PolicySystem.Initialize(Data);
             Save();
             OnDataChanged?.Invoke();
         }
@@ -61,6 +63,7 @@ Data.npcDatabase.Initialize();
             Data.city = new CityData();
 
         CityGovernanceSystem.AdvanceMonth(Data.city);
+                PolicySystem.AdvanceMonth(Data);
     }
 
     if (Data.month == 1 && Data.day == 1)
@@ -169,6 +172,14 @@ public void ChooseEventOption(int choice)
         public bool LeaveFaction(string factionId)
         {
             bool ok = FactionSystem.Leave(Data, factionId, "PLAYER");
+            if (ok) { Save(); OnDataChanged?.Invoke(); }
+            return ok;
+        }
+
+        public bool StartPolicy(int policyType)
+        {
+            if (Data == null) return false;
+            bool ok = PolicySystem.Start(Data, policyType);
             if (ok) { Save(); OnDataChanged?.Invoke(); }
             return ok;
         }
