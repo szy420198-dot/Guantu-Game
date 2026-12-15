@@ -101,6 +101,8 @@ namespace Guantu
             assetUI.Initialize(canvasGO.transform, panel.transform);
             var familyUI = canvasGO.AddComponent<FamilyManagementUI>();
             familyUI.Initialize(canvasGO.transform, panel.transform);
+            var socialUI = canvasGO.AddComponent<SocialManagementUI>();
+            socialUI.Initialize(canvasGO.transform, panel.transform);
 
         }
 

@@ -30,6 +30,7 @@ Data.npcDatabase.Initialize();
             LivelihoodSystem.Initialize(Data);
             CrisisSystem.Initialize(Data);
             AssetSystem.Initialize(Data);
+            SocialSystem.Initialize(Data);
             FamilySystem.Initialize(Data);
             if (Data.careerPolitics == null)
                 Data.careerPolitics = new CareerPoliticsData();
@@ -51,6 +52,7 @@ Data.npcDatabase.Initialize();
             LivelihoodSystem.Initialize(Data);
         CrisisSystem.Initialize(Data);
             AssetSystem.Initialize(Data);
+            SocialSystem.Initialize(Data);
             FamilySystem.Initialize(Data);
             Save();
             OnDataChanged?.Invoke();
@@ -175,6 +177,15 @@ Data.npcDatabase.Initialize();
         FamilySystem.ImproveRelationship(Data);
         Save();
         OnDataChanged?.Invoke();
+    }
+
+
+    public bool SocialInteract(string npcId, int action)
+    {
+        if (Data == null) return false;
+        bool result = SocialSystem.Interact(Data, npcId, action);
+        if (result) { Save(); OnDataChanged?.Invoke(); }
+        return result;
     }
 
     public bool StartWorldTravel(string destinationUnitId)
