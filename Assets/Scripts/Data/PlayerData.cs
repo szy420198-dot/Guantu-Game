@@ -7,6 +7,7 @@ namespace Guantu
         public CityData city = new CityData();
         public PolicyData policyData = new PolicyData();
         public EconomyData economyData = new EconomyData();
+        public BusinessData businessData = new BusinessData();
         public LivelihoodData livelihoodData = new LivelihoodData();
         public OrganizationData organization = new OrganizationData();
         public PersonnelData personnel = new PersonnelData();

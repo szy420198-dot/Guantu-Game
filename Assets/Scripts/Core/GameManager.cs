@@ -97,6 +97,7 @@ Data.npcDatabase.Initialize();
                 NPCLifeSystem.AdvanceMonth(Data);
                 AssetSystem.AdvanceMonth(Data);
                 FamilySystem.AdvanceMonth(Data);
+                BusinessSystem.AdvanceMonth(Data);
     }
 
     if (Data.month == 1 && Data.day == 1)
@@ -408,6 +409,31 @@ public void ChooseEventOption(int choice)
         {
             if (Data == null) return false;
             bool ok = EconomySystem.StartProject(Data, projectType);
+            if (ok) { Save(); OnDataChanged?.Invoke(); }
+            return ok;
+        }
+
+
+        public bool StartPersonalBusiness(int type)
+        {
+            if (Data == null) return false;
+            bool ok = BusinessSystem.StartBusiness(Data, type, "");
+            if (ok) { Save(); OnDataChanged?.Invoke(); }
+            return ok;
+        }
+
+        public bool HireBusinessEmployee(int index)
+        {
+            if (Data == null) return false;
+            bool ok = BusinessSystem.HireEmployee(Data, index);
+            if (ok) { Save(); OnDataChanged?.Invoke(); }
+            return ok;
+        }
+
+        public bool ExpandPersonalBusiness(int index)
+        {
+            if (Data == null) return false;
+            bool ok = BusinessSystem.ExpandBusiness(Data, index);
             if (ok) { Save(); OnDataChanged?.Invoke(); }
             return ok;
         }
