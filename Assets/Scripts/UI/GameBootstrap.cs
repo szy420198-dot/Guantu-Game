@@ -107,6 +107,8 @@ namespace Guantu
             socialUI.Initialize(canvasGO.transform, panel.transform);
             var lifestyleUI = canvasGO.AddComponent<LifestyleManagementUI>();
             lifestyleUI.Initialize(canvasGO.transform, panel.transform);
+            var homeUI = canvasGO.AddComponent<HomeManagementUI>();
+            homeUI.Initialize(canvasGO.transform, panel.transform);
 
         }
 

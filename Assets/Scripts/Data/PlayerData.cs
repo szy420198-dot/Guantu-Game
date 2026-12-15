@@ -24,6 +24,7 @@ namespace Guantu
         public FamilyData family = new FamilyData();
         public SocialData socialData = new SocialData();
         public LifestyleData lifestyle = new LifestyleData();
+        public HomePortfolioData homeData = new HomePortfolioData();
 
         public CareerData career = CareerSystem.CreateCareer();
         public CareerPoliticsData careerPolitics = new CareerPoliticsData();

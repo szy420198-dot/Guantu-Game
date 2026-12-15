@@ -33,6 +33,7 @@ Data.npcDatabase.Initialize();
             SocialSystem.Initialize(Data);
             FamilySystem.Initialize(Data);
             LifestyleSystem.Initialize(Data);
+            HomeSystem.Initialize(Data);
             if (Data.careerPolitics == null)
                 Data.careerPolitics = new CareerPoliticsData();
         }
@@ -56,6 +57,7 @@ Data.npcDatabase.Initialize();
             SocialSystem.Initialize(Data);
             FamilySystem.Initialize(Data);
             LifestyleSystem.Initialize(Data);
+            HomeSystem.Initialize(Data);
             Save();
             OnDataChanged?.Invoke();
         }
@@ -99,6 +101,7 @@ Data.npcDatabase.Initialize();
                 NPCLifeSystem.AdvanceMonth(Data);
                 AssetSystem.AdvanceMonth(Data);
                 FamilySystem.AdvanceMonth(Data);
+                HomeSystem.AdvanceMonth(Data);
                 BusinessSystem.AdvanceMonth(Data);
     }
 
@@ -473,7 +476,40 @@ public void ChooseEventOption(int choice)
             return ok;
         }
 
-        public void Save() => SaveService.Save(Data);
+
+    public bool HomeUpgradeRenovation(string id)
+    {
+        if (Data == null) return false;
+        bool result = HomeSystem.UpgradeRenovation(Data, id);
+        if (result) { Save(); OnDataChanged?.Invoke(); }
+        return result;
+    }
+
+    public bool HomeAddRoom(string id, int type)
+    {
+        if (Data == null) return false;
+        bool result = HomeSystem.AddRoom(Data, id, type);
+        if (result) { Save(); OnDataChanged?.Invoke(); }
+        return result;
+    }
+
+    public bool HomeBuyFurniture(string id, int roomType, int furnitureType)
+    {
+        if (Data == null) return false;
+        bool result = HomeSystem.BuyFurniture(Data, id, roomType, furnitureType);
+        if (result) { Save(); OnDataChanged?.Invoke(); }
+        return result;
+    }
+
+    public bool HomeSetPrimaryResidence(string id)
+    {
+        if (Data == null) return false;
+        bool result = HomeSystem.SetPrimaryResidence(Data, id);
+        if (result) { Save(); OnDataChanged?.Invoke(); }
+        return result;
+    }
+
+public void Save() => SaveService.Save(Data);
         private void OnApplicationPause(bool pause) { if (pause && Data != null) Save(); }
         private void OnApplicationQuit() { if (Data != null) Save(); }
     }
