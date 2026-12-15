@@ -36,6 +36,7 @@ Data.npcDatabase.Initialize();
             HomeSystem.Initialize(Data);
             CommunitySystem.Initialize(Data);
             TransportSystem.Initialize(Data);
+            CommerceSystem.Initialize(Data);
             if (Data.careerPolitics == null)
                 Data.careerPolitics = new CareerPoliticsData();
         }
@@ -62,6 +63,7 @@ Data.npcDatabase.Initialize();
             HomeSystem.Initialize(Data);
             CommunitySystem.Initialize(Data);
             TransportSystem.Initialize(Data);
+            CommerceSystem.Initialize(Data);
             Save();
             OnDataChanged?.Invoke();
         }
@@ -109,6 +111,7 @@ Data.npcDatabase.Initialize();
                 CommunitySystem.AdvanceMonth(Data);
             TransportSystem.AdvanceMonth(Data);
                 BusinessSystem.AdvanceMonth(Data);
+                CommerceSystem.AdvanceMonth(Data);
     }
 
     if (Data.month == 1 && Data.day == 1)
@@ -495,7 +498,23 @@ public void ChooseEventOption(int choice)
         }
 
 
-    public bool HomeUpgradeRenovation(string id)
+            public bool CommerceShop(int type)
+        {
+            if (Data == null) return false;
+            bool ok = CommerceSystem.Shop(Data, type);
+            if (ok) { Save(); OnDataChanged?.Invoke(); }
+            return ok;
+        }
+
+        public bool UpgradeCommerceFacility(int index)
+        {
+            if (Data == null) return false;
+            bool ok = CommerceSystem.UpgradeFacility(Data, index);
+            if (ok) { Save(); OnDataChanged?.Invoke(); }
+            return ok;
+        }
+
+public bool HomeUpgradeRenovation(string id)
     {
         if (Data == null) return false;
         bool result = HomeSystem.UpgradeRenovation(Data, id);

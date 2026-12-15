@@ -27,6 +27,7 @@ namespace Guantu
         public HomePortfolioData homeData = new HomePortfolioData();
         public CommunityPortfolioData communityData = new CommunityPortfolioData();
         public TransportData transportData = new TransportData();
+        public CommerceData commerceData = new CommerceData();
 
         public CareerData career = CareerSystem.CreateCareer();
         public CareerPoliticsData careerPolitics = new CareerPoliticsData();
