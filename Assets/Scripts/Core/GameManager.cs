@@ -22,6 +22,7 @@ Data.npcDatabase.Initialize();
             PolicySystem.Initialize(Data);
             EconomySystem.Initialize(Data);
             LivelihoodSystem.Initialize(Data);
+            CrisisSystem.Initialize(Data);
             if (Data.careerPolitics == null)
                 Data.careerPolitics = new CareerPoliticsData();
         }
@@ -34,6 +35,7 @@ Data.npcDatabase.Initialize();
             PolicySystem.Initialize(Data);
             EconomySystem.Initialize(Data);
             LivelihoodSystem.Initialize(Data);
+        CrisisSystem.Initialize(Data);
             Save();
             OnDataChanged?.Invoke();
         }
@@ -41,7 +43,10 @@ Data.npcDatabase.Initialize();
 {
     Data.daysPassed++;
             GameTaskSystem.Advance(Data);
-            if (Data.activeEvent == null && Data.daysPassed % 7 == 0)
+        CrisisSystem.AdvanceDay(Data);
+            if (Data.activeEvent == null &&
+            (Data.crisisData == null || Data.crisisData.activeCrisis == null) &&
+            Data.daysPassed % 7 == 0)
                 Data.activeEvent = GameEventSystem.CreateRandomEvent();
     Data.energy = Mathf.Max(0, Data.energy - 5);
 
@@ -93,7 +98,19 @@ public void ChooseEventOption(int choice)
             OnDataChanged?.Invoke();
         }
 
-        public bool ApplyCareerPromotion()
+        public bool ResolveCrisis(int response)
+    {
+        if (Data == null) return false;
+        bool result = CrisisSystem.Resolve(Data, response);
+        if (result)
+        {
+            Save();
+            OnDataChanged?.Invoke();
+        }
+        return result;
+    }
+
+    public bool ApplyCareerPromotion()
         {
             if (Data == null) return false;
             bool result = CareerPoliticsSystem.ApplyPromotion(Data);
