@@ -17,8 +17,11 @@ if (Data.npcDatabase == null)
     Data.npcDatabase = new NPCDatabase();
 Data.npcDatabase.Initialize();
             NPCLifeSystem.Initialize(Data);
+            if (Data.organization == null)
+                Data.organization = new OrganizationData();
             OrganizationSystem.Initialize(Data.organization);
             AdministrativeHierarchySystem.Initialize(Data.organization);
+            WorldMapSystem.Initialize(Data);
             PersonnelSystem.Initialize(Data);
             FactionSystem.Initialize(Data);
             PowerNetworkSystem.Initialize(Data);
@@ -33,8 +36,11 @@ Data.npcDatabase.Initialize();
         {
             Data = new PlayerData { playerName = string.IsNullOrWhiteSpace(playerName) ? "新干部" : playerName, birthBackground = background };
             NPCLifeSystem.Initialize(Data);
+            if (Data.organization == null)
+                Data.organization = new OrganizationData();
             OrganizationSystem.Initialize(Data.organization);
             AdministrativeHierarchySystem.Initialize(Data.organization);
+            WorldMapSystem.Initialize(Data);
             PersonnelSystem.Initialize(Data);
             FactionSystem.Initialize(Data);
             PowerNetworkSystem.Initialize(Data);
@@ -63,6 +69,7 @@ Data.npcDatabase.Initialize();
     Data.year = date.Year;
     Data.month = date.Month;
     Data.day = date.Day;
+    WorldMapSystem.AdvanceDay(Data);
 
     if (Data.day == 1)
     {
@@ -96,6 +103,18 @@ Data.npcDatabase.Initialize();
     Save();
     OnDataChanged?.Invoke();
 }
+
+        public bool StartWorldTravel(string destinationUnitId)
+        {
+            if (Data == null) return false;
+            bool result = WorldMapSystem.StartTravel(Data, destinationUnitId);
+            if (result)
+            {
+                Save();
+                OnDataChanged?.Invoke();
+            }
+            return result;
+        }
 
 public void ChooseEventOption(int choice)
         {

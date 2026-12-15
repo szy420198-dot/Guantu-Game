@@ -95,6 +95,8 @@ namespace Guantu
             var organizationUI = canvasGO.AddComponent<OrganizationManagementUI>();
             organizationUI.Initialize(canvasGO.transform, panel.transform);
             hierarchyUI.Initialize(canvasGO.transform, panel.transform);
+            var worldMapUI = canvasGO.AddComponent<WorldMapUI>();
+            worldMapUI.Initialize(canvasGO.transform, panel.transform);
 
         }
 

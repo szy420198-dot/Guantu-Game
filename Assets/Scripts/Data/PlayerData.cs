@@ -18,6 +18,7 @@ namespace Guantu
         public System.Collections.Generic.List<GameEventData> eventHistory = new System.Collections.Generic.List<GameEventData>();
         public GameTaskData activeTask;
         public CrisisData crisisData = new CrisisData();
+        public WorldMapData worldMapData = new WorldMapData();
 
         public CareerData career = CareerSystem.CreateCareer();
         public CareerPoliticsData careerPolitics = new CareerPoliticsData();
