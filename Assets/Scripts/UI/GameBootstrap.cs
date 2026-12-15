@@ -85,6 +85,8 @@ namespace Guantu
             policyUI.Initialize(canvasGO.transform, panel.transform);
             var economyUI = canvasGO.AddComponent<EconomyManagementUI>();
             economyUI.Initialize(canvasGO.transform, panel.transform);
+            var livelihoodUI = canvasGO.AddComponent<LivelihoodManagementUI>();
+            livelihoodUI.Initialize(canvasGO.transform, panel.transform);
 
         }
 

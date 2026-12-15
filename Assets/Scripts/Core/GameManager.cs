@@ -21,6 +21,7 @@ Data.npcDatabase.Initialize();
             PowerNetworkSystem.Initialize(Data);
             PolicySystem.Initialize(Data);
             EconomySystem.Initialize(Data);
+            LivelihoodSystem.Initialize(Data);
             if (Data.careerPolitics == null)
                 Data.careerPolitics = new CareerPoliticsData();
         }
@@ -32,6 +33,7 @@ Data.npcDatabase.Initialize();
             PowerNetworkSystem.Initialize(Data);
             PolicySystem.Initialize(Data);
             EconomySystem.Initialize(Data);
+            LivelihoodSystem.Initialize(Data);
             Save();
             OnDataChanged?.Invoke();
         }
@@ -67,6 +69,7 @@ Data.npcDatabase.Initialize();
         CityGovernanceSystem.AdvanceMonth(Data.city);
                 PolicySystem.AdvanceMonth(Data);
                 EconomySystem.AdvanceMonth(Data);
+                LivelihoodSystem.AdvanceMonth(Data);
     }
 
     if (Data.month == 1 && Data.day == 1)
@@ -191,6 +194,14 @@ public void ChooseEventOption(int choice)
         {
             if (Data == null) return false;
             bool ok = EconomySystem.StartProject(Data, projectType);
+            if (ok) { Save(); OnDataChanged?.Invoke(); }
+            return ok;
+        }
+
+        public bool ApplyLivelihoodAction(int actionType)
+        {
+            if (Data == null) return false;
+            bool ok = LivelihoodSystem.Apply(Data, actionType);
             if (ok) { Save(); OnDataChanged?.Invoke(); }
             return ok;
         }
