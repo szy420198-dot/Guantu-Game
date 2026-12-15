@@ -17,6 +17,8 @@ namespace Guantu
     [Serializable]
     public class OrganizationData
     {
+        public List<AdministrativeUnit> administrativeUnits = new List<AdministrativeUnit>();
+
         public List<OrganizationDepartment> departments =
             new List<OrganizationDepartment>();
     }

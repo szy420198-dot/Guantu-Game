@@ -17,6 +17,8 @@ if (Data.npcDatabase == null)
     Data.npcDatabase = new NPCDatabase();
 Data.npcDatabase.Initialize();
             NPCLifeSystem.Initialize(Data);
+            OrganizationSystem.Initialize(Data.organization);
+            AdministrativeHierarchySystem.Initialize(Data.organization);
             PersonnelSystem.Initialize(Data);
             FactionSystem.Initialize(Data);
             PowerNetworkSystem.Initialize(Data);
@@ -31,6 +33,8 @@ Data.npcDatabase.Initialize();
         {
             Data = new PlayerData { playerName = string.IsNullOrWhiteSpace(playerName) ? "新干部" : playerName, birthBackground = background };
             NPCLifeSystem.Initialize(Data);
+            OrganizationSystem.Initialize(Data.organization);
+            AdministrativeHierarchySystem.Initialize(Data.organization);
             PersonnelSystem.Initialize(Data);
             FactionSystem.Initialize(Data);
             PowerNetworkSystem.Initialize(Data);

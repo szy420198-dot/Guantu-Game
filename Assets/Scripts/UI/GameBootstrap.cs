@@ -91,6 +91,8 @@ namespace Guantu
         crisisUI.Initialize(canvasGO.transform, panel.transform);
             var npcLifeUI = canvasGO.AddComponent<NPCLifeManagementUI>();
             npcLifeUI.Initialize(canvasGO.transform, panel.transform);
+            var hierarchyUI = canvasGO.AddComponent<AdministrativeHierarchyUI>();
+            hierarchyUI.Initialize(canvasGO.transform, panel.transform);
 
         }
 

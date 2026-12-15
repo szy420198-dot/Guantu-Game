@@ -3,6 +3,7 @@ namespace Guantu
     // 行政层级
     public enum AdministrativeLevel
     {
+        Township = -1,    // 乡镇
         County = 0,       // 县区
         Prefecture = 1,  // 地市
         Province = 2,    // 省级
