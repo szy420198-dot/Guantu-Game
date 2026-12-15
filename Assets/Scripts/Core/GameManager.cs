@@ -16,12 +16,14 @@ namespace Guantu
 if (Data.npcDatabase == null)
     Data.npcDatabase = new NPCDatabase();
 Data.npcDatabase.Initialize();
+            PersonnelSystem.Initialize(Data);
             if (Data.careerPolitics == null)
                 Data.careerPolitics = new CareerPoliticsData();
         }
         public void NewGame(string playerName, string background)
         {
             Data = new PlayerData { playerName = string.IsNullOrWhiteSpace(playerName) ? "新干部" : playerName, birthBackground = background };
+            PersonnelSystem.Initialize(Data);
             Save();
             OnDataChanged?.Invoke();
         }
@@ -103,6 +105,46 @@ public void ChooseEventOption(int choice)
             CareerPoliticsSystem.RunAnnualReview(Data, Data.year);
             Save();
             OnDataChanged?.Invoke();
+        }
+
+
+        public bool PersonnelAppointPlayer(OfficialPosition position, string department)
+        {
+            var d = OrganizationSystem.FindDepartment(Data.organization, department);
+            bool ok = d != null && PersonnelSystem.AppointPlayer(
+                Data, position, d.unitName, department, "人事管理面板任命");
+            if (ok) { Save(); OnDataChanged?.Invoke(); }
+            return ok;
+        }
+
+        public bool PersonnelTransfer(string personId, string department)
+        {
+            var d = OrganizationSystem.FindDepartment(Data.organization, department);
+            if (d == null) return false;
+            bool ok;
+            if (personId == "PLAYER")
+                ok = PersonnelSystem.TransferPlayer(Data, d.unitName, department, "人事管理面板调动");
+            else
+                ok = PersonnelSystem.TransferNPC(Data, personId, department, "人事管理面板调动");
+            if (ok) { Save(); OnDataChanged?.Invoke(); }
+            return ok;
+        }
+
+        public bool PersonnelRemove(string personId)
+        {
+            bool ok = personId == "PLAYER"
+                ? PersonnelSystem.RemovePlayer(Data, "人事管理面板免职")
+                : PersonnelSystem.RemoveNPC(Data, personId, "人事管理面板免职");
+            if (ok) { Save(); OnDataChanged?.Invoke(); }
+            return ok;
+        }
+
+        public bool PersonnelAppointNPC(string personId, string department)
+        {
+            bool ok = PersonnelSystem.AppointNPC(
+                Data, personId, "科员", department, "人事管理面板任命");
+            if (ok) { Save(); OnDataChanged?.Invoke(); }
+            return ok;
         }
 
         public void Save() => SaveService.Save(Data);

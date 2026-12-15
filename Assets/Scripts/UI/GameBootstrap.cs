@@ -76,6 +76,9 @@ namespace Guantu
                 new Color(.48f,.32f,.12f),
                 new Vector2(.52f,.20f), new Vector2(.95f,.28f),
                 () => GameManager.Instance.ApplyCareerRankAdjustment());
+
+            var personnelUI = canvasGO.AddComponent<PersonnelManagementUI>();
+            personnelUI.Initialize(canvasGO.transform, panel.transform);
         }
 
         private Button CreateActionButton(
