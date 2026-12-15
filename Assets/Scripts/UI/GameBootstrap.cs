@@ -29,7 +29,7 @@ namespace Guantu
         private void Refresh()
         {
             var d=GameManager.Instance.Data;
-            info.text = $"《官途》\n\n{d.playerName}  |  {d.age}岁\n\n日期：{d.year}-{d.month:00}-{d.day:00}\n岗位：{d.position}\n部门：{d.department}\n城市：{d.city}\n\n个人资金：¥{d.money}\n健康：{d.health}\n精力：{d.energy}\n能力：{d.ability}\n已度过：{d.daysPassed}天";
+        info.text = $"《官途》\n{d.playerName} {d.age}岁\n日期：{d.year}-{d.month:00}-{d.day:00}\n岗位：{d.position}\n部门：{d.department}\n城市：{d.cityName}\n\n个人资金：¥{d.money}\n健康：{d.health}\n精力：{d.energy}\n能力：{d.ability}\n\n城市人口：{d.city.population}\nGDP：{d.city.gdp}\n经济增长：{d.city.economicGrowth}%\n财政收入：{d.city.fiscalRevenue}万元\n居民满意度：{d.city.residentSatisfaction}\n治理能力：{d.city.governanceCapacity}\n人物关系：{(d.npcDatabase?.npcs?.Count ?? 0)}人";
         }
         private static T CreateUI<T>(Transform parent,string name) where T:Component
         {

@@ -14,7 +14,7 @@ namespace Guantu
         public int age = 22;
         public string position = "基层工作人员";
         public string department = "综合办公室";
-        public string city = "青岚市";
+        public string cityName = "青岚市";
         public int money = 12000;
         public int health = 100;
         public int energy = 100;
