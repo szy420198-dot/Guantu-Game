@@ -6,6 +6,9 @@ namespace Guantu
     {
         public CityData city = new CityData();
     public NPCDatabase npcDatabase = new NPCDatabase();
+        public GameEventData activeEvent;
+        public System.Collections.Generic.List<GameEventData> eventHistory = new System.Collections.Generic.List<GameEventData>();
+        public GameTaskData activeTask;
 
         public CareerData career = CareerSystem.CreateCareer();
 

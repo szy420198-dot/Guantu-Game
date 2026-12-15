@@ -26,6 +26,9 @@ Data.npcDatabase.Initialize();
         public void AdvanceDay()
 {
     Data.daysPassed++;
+            GameTaskSystem.Advance(Data);
+            if (Data.activeEvent == null && Data.daysPassed % 7 == 0)
+                Data.activeEvent = GameEventSystem.CreateRandomEvent();
     Data.energy = Mathf.Max(0, Data.energy - 5);
 
     int oldMonth = Data.month;
@@ -63,7 +66,16 @@ Data.npcDatabase.Initialize();
     OnDataChanged?.Invoke();
 }
 
-public void Save() => SaveService.Save(Data);
+public void ChooseEventOption(int choice)
+        {
+            if (Data == null || Data.activeEvent == null) return;
+            if (Data.city == null) Data.city = new CityData();
+            GameEventSystem.ApplyChoice(Data, choice);
+            Save();
+            OnDataChanged?.Invoke();
+        }
+
+        public void Save() => SaveService.Save(Data);
         private void OnApplicationPause(bool pause) { if (pause && Data != null) Save(); }
         private void OnApplicationQuit() { if (Data != null) Save(); }
     }
