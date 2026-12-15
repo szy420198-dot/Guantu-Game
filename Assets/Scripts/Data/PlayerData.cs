@@ -5,6 +5,7 @@ namespace Guantu
     public class PlayerData
     {
         public CityData city = new CityData();
+    public NPCDatabase npcDatabase = new NPCDatabase();
 
         public CareerData career = CareerSystem.CreateCareer();
 

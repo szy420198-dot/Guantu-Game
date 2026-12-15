@@ -13,6 +13,9 @@ namespace Guantu
             Instance = this;
             DontDestroyOnLoad(gameObject);
             Data = SaveService.Load() ?? new PlayerData();
+if (Data.npcDatabase == null)
+    Data.npcDatabase = new NPCDatabase();
+Data.npcDatabase.Initialize();
         }
         public void NewGame(string playerName, string background)
         {
