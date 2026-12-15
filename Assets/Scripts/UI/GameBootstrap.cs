@@ -115,6 +115,8 @@ namespace Guantu
             transportUI.Initialize(canvasGO.transform, panel.transform);
             var commerceUI = canvasGO.AddComponent<CommerceManagementUI>();
             commerceUI.Initialize(canvasGO.transform, panel.transform);
+            var tourismUI = canvasGO.AddComponent<TourismManagementUI>();
+            tourismUI.Initialize(canvasGO.transform, panel.transform);
 
         }
 

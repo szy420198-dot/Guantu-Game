@@ -37,6 +37,7 @@ Data.npcDatabase.Initialize();
             CommunitySystem.Initialize(Data);
             TransportSystem.Initialize(Data);
             CommerceSystem.Initialize(Data);
+            TourismSystem.Initialize(Data);
             if (Data.careerPolitics == null)
                 Data.careerPolitics = new CareerPoliticsData();
         }
@@ -64,6 +65,7 @@ Data.npcDatabase.Initialize();
             CommunitySystem.Initialize(Data);
             TransportSystem.Initialize(Data);
             CommerceSystem.Initialize(Data);
+            TourismSystem.Initialize(Data);
             Save();
             OnDataChanged?.Invoke();
         }
@@ -112,6 +114,7 @@ Data.npcDatabase.Initialize();
             TransportSystem.AdvanceMonth(Data);
                 BusinessSystem.AdvanceMonth(Data);
                 CommerceSystem.AdvanceMonth(Data);
+            TourismSystem.AdvanceMonth(Data);
     }
 
     if (Data.month == 1 && Data.day == 1)
@@ -498,7 +501,23 @@ public void ChooseEventOption(int choice)
         }
 
 
-            public bool CommerceShop(int type)
+            public bool VisitTourismAttraction(int type)
+        {
+            if (Data == null) return false;
+            bool ok = TourismSystem.Visit(Data, type);
+            if (ok) { Save(); OnDataChanged?.Invoke(); }
+            return ok;
+        }
+
+        public bool UpgradeTourismAttraction(int type)
+        {
+            if (Data == null) return false;
+            bool ok = TourismSystem.Upgrade(Data, type);
+            if (ok) { Save(); OnDataChanged?.Invoke(); }
+            return ok;
+        }
+
+        public bool CommerceShop(int type)
         {
             if (Data == null) return false;
             bool ok = CommerceSystem.Shop(Data, type);
