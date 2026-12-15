@@ -32,6 +32,7 @@ Data.npcDatabase.Initialize();
             AssetSystem.Initialize(Data);
             SocialSystem.Initialize(Data);
             FamilySystem.Initialize(Data);
+            LifestyleSystem.Initialize(Data);
             if (Data.careerPolitics == null)
                 Data.careerPolitics = new CareerPoliticsData();
         }
@@ -54,6 +55,7 @@ Data.npcDatabase.Initialize();
             AssetSystem.Initialize(Data);
             SocialSystem.Initialize(Data);
             FamilySystem.Initialize(Data);
+            LifestyleSystem.Initialize(Data);
             Save();
             OnDataChanged?.Invoke();
         }
@@ -442,6 +444,31 @@ public void ChooseEventOption(int choice)
         {
             if (Data == null) return false;
             bool ok = LivelihoodSystem.Apply(Data, actionType);
+            if (ok) { Save(); OnDataChanged?.Invoke(); }
+            return ok;
+        }
+
+
+        public bool LifestyleSpend(int type)
+        {
+            if (Data == null) return false;
+            bool ok = LifestyleSystem.Spend(Data, type);
+            if (ok) { Save(); OnDataChanged?.Invoke(); }
+            return ok;
+        }
+
+        public bool LifestyleBuyItem(int type)
+        {
+            if (Data == null) return false;
+            bool ok = LifestyleSystem.BuyItem(Data, type);
+            if (ok) { Save(); OnDataChanged?.Invoke(); }
+            return ok;
+        }
+
+        public bool LifestyleLeisure(int type)
+        {
+            if (Data == null) return false;
+            bool ok = LifestyleSystem.Leisure(Data, type);
             if (ok) { Save(); OnDataChanged?.Invoke(); }
             return ok;
         }
