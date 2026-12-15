@@ -111,6 +111,8 @@ namespace Guantu
             homeUI.Initialize(canvasGO.transform, panel.transform);
             var communityUI = canvasGO.AddComponent<CommunityManagementUI>();
             communityUI.Initialize(canvasGO.transform, panel.transform);
+            var transportUI = canvasGO.AddComponent<TransportManagementUI>();
+            transportUI.Initialize(canvasGO.transform, panel.transform);
 
         }
 

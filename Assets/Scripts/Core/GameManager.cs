@@ -35,6 +35,7 @@ Data.npcDatabase.Initialize();
             LifestyleSystem.Initialize(Data);
             HomeSystem.Initialize(Data);
             CommunitySystem.Initialize(Data);
+            TransportSystem.Initialize(Data);
             if (Data.careerPolitics == null)
                 Data.careerPolitics = new CareerPoliticsData();
         }
@@ -60,6 +61,7 @@ Data.npcDatabase.Initialize();
             LifestyleSystem.Initialize(Data);
             HomeSystem.Initialize(Data);
             CommunitySystem.Initialize(Data);
+            TransportSystem.Initialize(Data);
             Save();
             OnDataChanged?.Invoke();
         }
@@ -105,6 +107,7 @@ Data.npcDatabase.Initialize();
                 FamilySystem.AdvanceMonth(Data);
                 HomeSystem.AdvanceMonth(Data);
                 CommunitySystem.AdvanceMonth(Data);
+            TransportSystem.AdvanceMonth(Data);
                 BusinessSystem.AdvanceMonth(Data);
     }
 
@@ -196,6 +199,18 @@ Data.npcDatabase.Initialize();
         if (result) { Save(); OnDataChanged?.Invoke(); }
         return result;
     }
+
+        public bool StartLocalTransport(int mode, string destination, int distanceKm, string vehicleId = "")
+        {
+            if (Data == null) return false;
+            bool result = TransportSystem.Travel(Data, mode, destination, distanceKm, vehicleId);
+            if (result)
+            {
+                Save();
+                OnDataChanged?.Invoke();
+            }
+            return result;
+        }
 
     public bool StartWorldTravel(string destinationUnitId)
         {
