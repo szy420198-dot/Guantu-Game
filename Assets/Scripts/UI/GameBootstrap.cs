@@ -24,6 +24,7 @@ namespace Guantu
             var scaler = canvasGO.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1080,1920);
             var panel = CreateUI< Image >(canvasGO.transform, "Panel"); panel.color = new Color(.07f,.10f,.15f,.97f);
             Stretch(panel.rectTransform);
+            panel.gameObject.AddComponent<SafeAreaAdapter>();
             info = CreateUI<Text>(panel.transform, "Info"); info.font = Resources.GetBuiltinResource<Font>("Arial.ttf"); info.fontSize = 34; info.color = Color.white; info.alignment = TextAnchor.UpperLeft;
             info.rectTransform.anchorMin = new Vector2(.08f,.40f); info.rectTransform.anchorMax = new Vector2(.92f,.92f); info.rectTransform.offsetMin = Vector2.zero; info.rectTransform.offsetMax = Vector2.zero;
             var button = CreateUI<Button>(panel.transform, "AdvanceButton"); var img = button.gameObject.AddComponent<Image>(); img.color = new Color(.12f,.45f,.75f); button.targetGraphic = img;
