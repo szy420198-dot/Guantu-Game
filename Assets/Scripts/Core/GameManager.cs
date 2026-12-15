@@ -30,6 +30,7 @@ Data.npcDatabase.Initialize();
             LivelihoodSystem.Initialize(Data);
             CrisisSystem.Initialize(Data);
             AssetSystem.Initialize(Data);
+            FamilySystem.Initialize(Data);
             if (Data.careerPolitics == null)
                 Data.careerPolitics = new CareerPoliticsData();
         }
@@ -50,6 +51,7 @@ Data.npcDatabase.Initialize();
             LivelihoodSystem.Initialize(Data);
         CrisisSystem.Initialize(Data);
             AssetSystem.Initialize(Data);
+            FamilySystem.Initialize(Data);
             Save();
             OnDataChanged?.Invoke();
         }
@@ -92,6 +94,7 @@ Data.npcDatabase.Initialize();
                 LivelihoodSystem.AdvanceMonth(Data);
                 NPCLifeSystem.AdvanceMonth(Data);
                 AssetSystem.AdvanceMonth(Data);
+                FamilySystem.AdvanceMonth(Data);
     }
 
     if (Data.month == 1 && Data.day == 1)
@@ -99,6 +102,7 @@ Data.npcDatabase.Initialize();
         Data.age++;
                 CareerPoliticsSystem.RunAnnualReview(Data, Data.year);
                 NPCLifeSystem.AdvanceYear(Data, Data.year);
+                FamilySystem.AdvanceYear(Data);
         if (Data.city != null)
             Data.city.developmentYear = Data.year;
     }
@@ -148,7 +152,32 @@ Data.npcDatabase.Initialize();
             return result;
         }
 
-        public bool StartWorldTravel(string destinationUnitId)
+
+    public bool FamilyMarry(string spouseName)
+    {
+        if (Data == null) return false;
+        bool result = FamilySystem.Marry(Data, spouseName);
+        if (result) { Save(); OnDataChanged?.Invoke(); }
+        return result;
+    }
+
+    public bool FamilyHaveChild(string childName)
+    {
+        if (Data == null) return false;
+        bool result = FamilySystem.HaveChild(Data, childName);
+        if (result) { Save(); OnDataChanged?.Invoke(); }
+        return result;
+    }
+
+    public void FamilyImproveRelationship()
+    {
+        if (Data == null) return;
+        FamilySystem.ImproveRelationship(Data);
+        Save();
+        OnDataChanged?.Invoke();
+    }
+
+    public bool StartWorldTravel(string destinationUnitId)
         {
             if (Data == null) return false;
             bool result = WorldMapSystem.StartTravel(Data, destinationUnitId);

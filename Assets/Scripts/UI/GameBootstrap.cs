@@ -99,6 +99,8 @@ namespace Guantu
             worldMapUI.Initialize(canvasGO.transform, panel.transform);
             var assetUI = canvasGO.AddComponent<AssetManagementUI>();
             assetUI.Initialize(canvasGO.transform, panel.transform);
+            var familyUI = canvasGO.AddComponent<FamilyManagementUI>();
+            familyUI.Initialize(canvasGO.transform, panel.transform);
 
         }
 

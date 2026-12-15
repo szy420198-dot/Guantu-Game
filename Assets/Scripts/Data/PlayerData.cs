@@ -20,6 +20,7 @@ namespace Guantu
         public CrisisData crisisData = new CrisisData();
         public WorldMapData worldMapData = new WorldMapData();
         public AssetPortfolioData assets = new AssetPortfolioData();
+        public FamilyData family = new FamilyData();
 
         public CareerData career = CareerSystem.CreateCareer();
         public CareerPoliticsData careerPolitics = new CareerPoliticsData();
