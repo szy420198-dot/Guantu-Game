@@ -16,6 +16,7 @@ namespace Guantu
 if (Data.npcDatabase == null)
     Data.npcDatabase = new NPCDatabase();
 Data.npcDatabase.Initialize();
+            NPCLifeSystem.Initialize(Data);
             PersonnelSystem.Initialize(Data);
             FactionSystem.Initialize(Data);
             PowerNetworkSystem.Initialize(Data);
@@ -29,6 +30,7 @@ Data.npcDatabase.Initialize();
         public void NewGame(string playerName, string background)
         {
             Data = new PlayerData { playerName = string.IsNullOrWhiteSpace(playerName) ? "新干部" : playerName, birthBackground = background };
+            NPCLifeSystem.Initialize(Data);
             PersonnelSystem.Initialize(Data);
             FactionSystem.Initialize(Data);
             PowerNetworkSystem.Initialize(Data);
@@ -75,12 +77,14 @@ Data.npcDatabase.Initialize();
                 PolicySystem.AdvanceMonth(Data);
                 EconomySystem.AdvanceMonth(Data);
                 LivelihoodSystem.AdvanceMonth(Data);
+                NPCLifeSystem.AdvanceMonth(Data);
     }
 
     if (Data.month == 1 && Data.day == 1)
     {
         Data.age++;
                 CareerPoliticsSystem.RunAnnualReview(Data, Data.year);
+                NPCLifeSystem.AdvanceYear(Data, Data.year);
         if (Data.city != null)
             Data.city.developmentYear = Data.year;
     }

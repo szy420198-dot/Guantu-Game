@@ -13,6 +13,7 @@ namespace Guantu
         public FactionData factionData = new FactionData();
         public PowerRelationData powerRelations = new PowerRelationData();
     public NPCDatabase npcDatabase = new NPCDatabase();
+        public int npcLifeSystemVersion = 1;
         public GameEventData activeEvent;
         public System.Collections.Generic.List<GameEventData> eventHistory = new System.Collections.Generic.List<GameEventData>();
         public GameTaskData activeTask;

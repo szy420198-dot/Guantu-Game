@@ -35,5 +35,6 @@ namespace Guantu
             NPCRelationType.Colleague;
 
         public string background = "";
+        public NPCLifeProfile life = new NPCLifeProfile();
     }
 }
