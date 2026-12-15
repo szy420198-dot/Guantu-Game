@@ -11,6 +11,7 @@ namespace Guantu
         public GameTaskData activeTask;
 
         public CareerData career = CareerSystem.CreateCareer();
+        public CareerPoliticsData careerPolitics = new CareerPoliticsData();
 
         public string playerName = "新干部";
         public string birthBackground = "普通家庭";

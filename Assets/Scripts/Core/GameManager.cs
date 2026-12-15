@@ -16,6 +16,8 @@ namespace Guantu
 if (Data.npcDatabase == null)
     Data.npcDatabase = new NPCDatabase();
 Data.npcDatabase.Initialize();
+            if (Data.careerPolitics == null)
+                Data.careerPolitics = new CareerPoliticsData();
         }
         public void NewGame(string playerName, string background)
         {
@@ -58,6 +60,7 @@ Data.npcDatabase.Initialize();
     if (Data.month == 1 && Data.day == 1)
     {
         Data.age++;
+                CareerPoliticsSystem.RunAnnualReview(Data, Data.year);
         if (Data.city != null)
             Data.city.developmentYear = Data.year;
     }
@@ -71,6 +74,33 @@ public void ChooseEventOption(int choice)
             if (Data == null || Data.activeEvent == null) return;
             if (Data.city == null) Data.city = new CityData();
             GameEventSystem.ApplyChoice(Data, choice);
+            Save();
+            OnDataChanged?.Invoke();
+        }
+
+        public bool ApplyCareerPromotion()
+        {
+            if (Data == null) return false;
+            bool result = CareerPoliticsSystem.ApplyPromotion(Data);
+            Save();
+            OnDataChanged?.Invoke();
+            return result;
+        }
+
+
+        public bool ApplyCareerRankAdjustment()
+        {
+            if (Data == null) return false;
+            bool result = CareerPoliticsSystem.ApplyRankAdjustment(Data);
+            Save();
+            OnDataChanged?.Invoke();
+            return result;
+        }
+
+        public void RunCareerAssessment()
+        {
+            if (Data == null) return;
+            CareerPoliticsSystem.RunAnnualReview(Data, Data.year);
             Save();
             OnDataChanged?.Invoke();
         }
