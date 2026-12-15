@@ -29,6 +29,7 @@ Data.npcDatabase.Initialize();
             EconomySystem.Initialize(Data);
             LivelihoodSystem.Initialize(Data);
             CrisisSystem.Initialize(Data);
+            AssetSystem.Initialize(Data);
             if (Data.careerPolitics == null)
                 Data.careerPolitics = new CareerPoliticsData();
         }
@@ -48,6 +49,7 @@ Data.npcDatabase.Initialize();
             EconomySystem.Initialize(Data);
             LivelihoodSystem.Initialize(Data);
         CrisisSystem.Initialize(Data);
+            AssetSystem.Initialize(Data);
             Save();
             OnDataChanged?.Invoke();
         }
@@ -89,6 +91,7 @@ Data.npcDatabase.Initialize();
                 EconomySystem.AdvanceMonth(Data);
                 LivelihoodSystem.AdvanceMonth(Data);
                 NPCLifeSystem.AdvanceMonth(Data);
+                AssetSystem.AdvanceMonth(Data);
     }
 
     if (Data.month == 1 && Data.day == 1)
@@ -103,6 +106,47 @@ Data.npcDatabase.Initialize();
     Save();
     OnDataChanged?.Invoke();
 }
+
+
+        public bool BuyProperty(string name, int price, int rent)
+        {
+            if (Data == null) return false;
+            bool result = AssetSystem.BuyProperty(Data, name, price, rent);
+            if (result) { Save(); OnDataChanged?.Invoke(); }
+            return result;
+        }
+
+        public bool SetPropertyStatus(string id, int status)
+        {
+            if (Data == null) return false;
+            bool result = AssetSystem.SetPropertyStatus(Data, id, status);
+            if (result) { Save(); OnDataChanged?.Invoke(); }
+            return result;
+        }
+
+        public bool SellProperty(string id)
+        {
+            if (Data == null) return false;
+            bool result = AssetSystem.SellProperty(Data, id);
+            if (result) { Save(); OnDataChanged?.Invoke(); }
+            return result;
+        }
+
+        public bool BuyVehicle(string name, int price, int maintenance)
+        {
+            if (Data == null) return false;
+            bool result = AssetSystem.BuyVehicle(Data, name, price, maintenance);
+            if (result) { Save(); OnDataChanged?.Invoke(); }
+            return result;
+        }
+
+        public bool SellVehicle(string id)
+        {
+            if (Data == null) return false;
+            bool result = AssetSystem.SellVehicle(Data, id);
+            if (result) { Save(); OnDataChanged?.Invoke(); }
+            return result;
+        }
 
         public bool StartWorldTravel(string destinationUnitId)
         {

@@ -19,6 +19,7 @@ namespace Guantu
         public GameTaskData activeTask;
         public CrisisData crisisData = new CrisisData();
         public WorldMapData worldMapData = new WorldMapData();
+        public AssetPortfolioData assets = new AssetPortfolioData();
 
         public CareerData career = CareerSystem.CreateCareer();
         public CareerPoliticsData careerPolitics = new CareerPoliticsData();
