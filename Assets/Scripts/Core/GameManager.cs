@@ -149,8 +149,12 @@ public void ChooseEventOption(int choice)
         public bool PersonnelAppointPlayer(OfficialPosition position, string department)
         {
             var d = OrganizationSystem.FindDepartment(Data.organization, department);
-            bool ok = d != null && PersonnelSystem.AppointPlayer(
-                Data, position, d.unitName, department, "人事管理面板任命");
+            return d != null && PersonnelAppointPlayer(position, d.unitName, department);
+        }
+
+        public bool PersonnelAppointPlayer(OfficialPosition position, string unit, string department)
+        {
+            bool ok = PersonnelSystem.AppointPlayer(Data, position, unit, department, "人事管理面板任命");
             if (ok) { Save(); OnDataChanged?.Invoke(); }
             return ok;
         }
@@ -158,13 +162,91 @@ public void ChooseEventOption(int choice)
         public bool PersonnelTransfer(string personId, string department)
         {
             var d = OrganizationSystem.FindDepartment(Data.organization, department);
-            if (d == null) return false;
-            bool ok;
-            if (personId == "PLAYER")
-                ok = PersonnelSystem.TransferPlayer(Data, d.unitName, department, "人事管理面板调动");
-            else
-                ok = PersonnelSystem.TransferNPC(Data, personId, department, "人事管理面板调动");
-            if (ok) { Save(); OnDataChanged?.Invoke(); }
+            return d != null && PersonnelTransfer(personId, d.unitName, department);
+        }
+
+        public bool PersonnelTransfer(string personId, string unit, string department)
+        {
+            bool ok = personId == "PLAYER"
+                ? PersonnelSystem.TransferPlayer(Data, unit, department, "人事管理面板调动")
+                : PersonnelSystem.TransferNPC(Data, personId, unit, department, "人事管理面板调动");
+            if (ok)
+            {
+                OrganizationSystem.RebuildOccupancy(
+                    Data.organization, Data.personnel);
+                Save();
+                OnDataChanged?.Invoke();
+            }
+            return ok;
+        }
+
+
+        public bool OrganizationAddDepartment(
+            string unit, string name, int positions,
+            string parentDepartmentId, string description)
+        {
+            if (Data == null || Data.organization == null) return false;
+            string government = OrganizationSystem.ResolveGovernmentName(
+                Data.organization, unit);
+            var adminUnit = Data.organization.administrativeUnits.Find(
+                x => x != null && x.governmentName == government);
+            if (adminUnit == null) return false;
+
+            bool ok = OrganizationSystem.AddDepartment(
+                Data.organization, name, government, adminUnit.level,
+                positions, parentDepartmentId, description);
+            if (ok)
+            {
+                OrganizationSystem.RebuildOccupancy(
+                    Data.organization, Data.personnel);
+                Save();
+                OnDataChanged?.Invoke();
+            }
+            return ok;
+        }
+
+        public bool OrganizationAdjustPositions(
+            string unit, string department, int positions)
+        {
+            if (Data == null || Data.organization == null) return false;
+            bool ok = OrganizationSystem.AdjustPositions(
+                Data.organization, unit, department, positions);
+            if (ok)
+            {
+                OrganizationSystem.RebuildOccupancy(
+                    Data.organization, Data.personnel);
+                Save();
+                OnDataChanged?.Invoke();
+            }
+            return ok;
+        }
+
+        public bool OrganizationRemoveDepartment(
+            string unit, string department)
+        {
+            if (Data == null || Data.organization == null) return false;
+            bool ok = OrganizationSystem.RemoveDepartment(
+                Data.organization, Data.personnel, unit, department);
+            if (ok)
+            {
+                Save();
+                OnDataChanged?.Invoke();
+            }
+            return ok;
+        }
+
+        public bool OrganizationMergeDepartments(
+            string unit, string source, string target)
+        {
+            if (Data == null || Data.organization == null) return false;
+            bool ok = OrganizationSystem.MergeDepartments(
+                Data.organization, Data.personnel,
+                unit, source, unit, target);
+            if (ok)
+            {
+                Save();
+                OnDataChanged?.Invoke();
+            }
             return ok;
         }
 
@@ -179,12 +261,16 @@ public void ChooseEventOption(int choice)
 
         public bool PersonnelAppointNPC(string personId, string department)
         {
-            bool ok = PersonnelSystem.AppointNPC(
-                Data, personId, "科员", department, "人事管理面板任命");
+            var d = OrganizationSystem.FindDepartment(Data.organization, department);
+            return d != null && PersonnelAppointNPC(personId, d.unitName, department);
+        }
+
+        public bool PersonnelAppointNPC(string personId, string unit, string department)
+        {
+            bool ok = PersonnelSystem.AppointNPC(Data, personId, "科员", unit, department, "人事管理面板任命");
             if (ok) { Save(); OnDataChanged?.Invoke(); }
             return ok;
         }
-
 
         public bool CreateFaction(string name)
         {

@@ -67,10 +67,13 @@ namespace Guantu
                         data.personnel.records.Add(record);
                     }
 
+                    if (string.IsNullOrEmpty(npc.unitName))
+                        npc.unitName = "青岚县人民政府";
+
                     record.personName = npc.npcName;
                     record.positionName = npc.position;
                     record.departmentName = npc.department;
-                    record.unitName = "青岚县人民政府";
+                    record.unitName = npc.unitName;
                 }
             }
 
@@ -111,21 +114,46 @@ namespace Guantu
                 data.organization, data.personnel);
         }
 
-        private static bool HasVacancy(PlayerData data, string department)
+        private static bool HasVacancy(
+            PlayerData data, string unit, string department)
         {
+            if (data == null || data.organization == null ||
+                string.IsNullOrWhiteSpace(unit) ||
+                string.IsNullOrWhiteSpace(department))
+                return false;
+
             var target = OrganizationSystem.FindDepartment(
-                data.organization, department);
+                data.organization, unit, department);
 
             if (target == null)
             {
+                AdministrativeLevel level = AdministrativeLevel.County;
+
+                var units = data.organization.administrativeUnits;
+                if (units != null)
+                {
+                    foreach (var item in units)
+                    {
+                        if (item == null) continue;
+                        if (item.governmentName == unit ||
+                            item.unitName == unit)
+                        {
+                            level = item.level;
+                            unit = item.governmentName;
+                            break;
+                        }
+                    }
+                }
+
                 OrganizationSystem.AddDepartment(
-                    data.organization, department,
-                    "青岚县人民政府",
-                    AdministrativeLevel.County, 10);
+                    data.organization, department, unit, level, 10);
 
                 target = OrganizationSystem.FindDepartment(
-                    data.organization, department);
+                    data.organization, unit, department);
             }
+
+            OrganizationSystem.RebuildOccupancy(
+                data.organization, data.personnel);
 
             return target != null &&
                 target.filledPositions < target.authorizedPositions;
@@ -138,9 +166,12 @@ namespace Guantu
             string department,
             string reason)
         {
+            if (data != null && data.organization != null)
+                unit = OrganizationSystem.ResolveGovernmentName(data.organization, unit);
+
             if (data == null || data.career == null ||
                 position <= data.career.currentPosition ||
-                !HasVacancy(data, department))
+                !HasVacancy(data, unit, department))
                 return false;
 
             var person = Find(data.personnel, "PLAYER");
@@ -177,8 +208,11 @@ namespace Guantu
             string department,
             string reason)
         {
+            if (data != null && data.organization != null)
+                unit = OrganizationSystem.ResolveGovernmentName(data.organization, unit);
+
             if (data == null || data.career == null ||
-                !HasVacancy(data, department))
+                !HasVacancy(data, unit, department))
                 return false;
 
             var person = Find(data.personnel, "PLAYER");
@@ -241,8 +275,26 @@ namespace Guantu
             string department,
             string reason)
         {
+            var person = data == null ? null : Find(data.personnel, npcId);
+            if (person == null) return false;
+
+            return AppointNPC(data, npcId, position,
+                person.unitName, department, reason);
+        }
+
+        public static bool AppointNPC(
+            PlayerData data,
+            string npcId,
+            string position,
+            string unit,
+            string department,
+            string reason)
+        {
+            if (data != null && data.organization != null)
+                unit = OrganizationSystem.ResolveGovernmentName(data.organization, unit);
+
             if (data == null || data.npcDatabase == null ||
-                !HasVacancy(data, department))
+                !HasVacancy(data, unit, department))
                 return false;
 
             var npc = data.npcDatabase.Find(npcId);
@@ -254,8 +306,10 @@ namespace Guantu
             string oldPosition = person.positionName;
 
             npc.department = department;
+            npc.unitName = unit;
             npc.position = position;
 
+            person.unitName = unit;
             person.departmentName = department;
             person.positionName = position;
             person.isActive = true;
@@ -272,8 +326,25 @@ namespace Guantu
             string department,
             string reason)
         {
+            var person = data == null ? null : Find(data.personnel, npcId);
+            if (person == null) return false;
+
+            return TransferNPC(data, npcId,
+                person.unitName, department, reason);
+        }
+
+        public static bool TransferNPC(
+            PlayerData data,
+            string npcId,
+            string unit,
+            string department,
+            string reason)
+        {
+            if (data != null && data.organization != null)
+                unit = OrganizationSystem.ResolveGovernmentName(data.organization, unit);
+
             if (data == null || data.npcDatabase == null ||
-                !HasVacancy(data, department))
+                !HasVacancy(data, unit, department))
                 return false;
 
             var npc = data.npcDatabase.Find(npcId);
@@ -285,6 +356,8 @@ namespace Guantu
             string oldPosition = person.positionName;
 
             npc.department = department;
+            npc.unitName = unit;
+            person.unitName = unit;
             person.departmentName = department;
 
             Record(data, person, "干部调动",

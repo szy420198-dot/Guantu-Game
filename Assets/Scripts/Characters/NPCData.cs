@@ -21,6 +21,7 @@ namespace Guantu
         public string personality = "稳重";
         public string position = "普通工作人员";
         public string department = "综合办公室";
+        public string unitName = "青岚县人民政府";
 
         // 人物能力
         public int ability = 50;
