@@ -10,6 +10,8 @@ namespace Guantu
         private Transform canvasRoot;
         private GameObject window;
         private Text details;
+        private RectTransform detailsContent;
+        private RectTransform detailsViewport;
         private Text personLabel;
         private Text departmentLabel;
         private Text positionLabel;
@@ -41,8 +43,7 @@ namespace Guantu
                 new Vector2(.94f,.97f), new Color(.55f,.20f,.18f),
                 () => window.SetActive(false));
 
-            details = MakeText(window.transform, "", 21,
-                new Vector2(.07f,.57f), new Vector2(.93f,.89f));
+            CreateDetailsScrollArea();
 
             MakeButton(window.transform, "上一位", new Vector2(.05f,.49f),
                 new Vector2(.25f,.55f), new Color(.18f,.30f,.43f),
@@ -88,6 +89,80 @@ namespace Guantu
                 RefreshData);
 
             RefreshData();
+        }
+
+        private void CreateDetailsScrollArea()
+        {
+            var scrollObject = new GameObject(
+                "PersonnelDetailsScroll",
+                typeof(RectTransform), typeof(Image), typeof(ScrollRect));
+            scrollObject.transform.SetParent(window.transform, false);
+
+        var scrollImage = scrollObject.GetComponent<Image>();
+        scrollImage.color = new Color(1f, 1f, 1f, 0f);
+        scrollImage.raycastTarget = true;
+
+            var scrollRect = scrollObject.GetComponent<RectTransform>();
+            scrollRect.anchorMin = new Vector2(.07f, .57f);
+            scrollRect.anchorMax = new Vector2(.93f, .89f);
+            scrollRect.offsetMin = Vector2.zero;
+            scrollRect.offsetMax = Vector2.zero;
+
+            var scroll = scrollObject.GetComponent<ScrollRect>();
+            scroll.horizontal = false;
+            scroll.vertical = true;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.scrollSensitivity = 30f;
+
+            var viewport = new GameObject(
+                "Viewport", typeof(RectTransform), typeof(Image), typeof(Mask));
+            viewport.transform.SetParent(scrollObject.transform, false);
+            var viewportRect = viewport.GetComponent<RectTransform>();
+            Stretch(viewportRect);
+            viewport.GetComponent<Image>().color = Color.white;
+            viewport.GetComponent<Mask>().showMaskGraphic = false;
+
+            var content = new GameObject("Content", typeof(RectTransform));
+            content.transform.SetParent(viewport.transform, false);
+            detailsContent = content.GetComponent<RectTransform>();
+            detailsContent.anchorMin = new Vector2(0, 1);
+            detailsContent.anchorMax = new Vector2(1, 1);
+            detailsContent.pivot = new Vector2(.5f, 1);
+            detailsContent.anchoredPosition = Vector2.zero;
+            detailsContent.sizeDelta = Vector2.zero;
+
+            details = MakeText(content.transform, "", 21,
+                Vector2.zero, Vector2.one);
+            var detailsRect = details.GetComponent<RectTransform>();
+            detailsRect.anchorMin = new Vector2(0, 1);
+            detailsRect.anchorMax = new Vector2(1, 1);
+            detailsRect.pivot = new Vector2(.5f, 1);
+            detailsRect.anchoredPosition = Vector2.zero;
+            detailsRect.sizeDelta = Vector2.zero;
+
+            detailsViewport = viewportRect;
+            scroll.viewport = viewportRect;
+            scroll.content = detailsContent;
+        }
+
+        private void UpdateDetailsScroll()
+        {
+            if (details == null || detailsContent == null ||
+                detailsViewport == null) return;
+
+            Canvas.ForceUpdateCanvases();
+
+            var detailsRect = details.GetComponent<RectTransform>();
+            float textHeight = details.preferredHeight + 10f;
+            detailsRect.SetSizeWithCurrentAnchors(
+                RectTransform.Axis.Vertical, textHeight);
+
+            float height = Mathf.Max(
+                detailsViewport.rect.height, textHeight + 10f);
+            detailsContent.SetSizeWithCurrentAnchors(
+                RectTransform.Axis.Vertical, height);
+
+            Canvas.ForceUpdateCanvases();
         }
 
         private void RefreshData()
@@ -137,6 +212,7 @@ namespace Guantu
                     " " + h.changeType + "\n";
             }
             details.text = text;
+            UpdateDetailsScroll();
         }
 
         private PersonnelRecord CurrentPerson()
@@ -207,6 +283,7 @@ namespace Guantu
         {
             RefreshData();
             details.text = (ok ? success : failure) + "\n\n" + details.text;
+            UpdateDetailsScroll();
         }
 
         private Button MakeButton(Transform parent, string title,
